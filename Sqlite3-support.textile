@@ -1,4 +1,4 @@
-Hi added sqlite4 support enjoy :)
+Hi added sqlite3 support enjoy :)
 
 <pre><code><?php
 $page = isset($_POST['page']) ? $_POST['page'] : 1;
