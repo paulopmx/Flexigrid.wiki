@@ -11,7 +11,7 @@ To convert an existing HTML `<table>` element to a Flexigrid table, call
         ....
     });
 
-... where '#my_table' is a jQuery selector specifying the table to convert. The <table> element is replaced with the Flexigrid UI.
+... where '#my_table' is a jQuery selector specifying the table to convert. The <table> element is replaced with the Flexigrid UI. See "Configuration Options" below for a list of available options.
 
 ## Using data from an external source
 To insert a Flexigrid table in the document, call
@@ -24,7 +24,7 @@ To insert a Flexigrid table in the document, call
         ....
     });
 
-... where '#my_container' is a jQuery selector specifying where the table should appear. The configuration options available are documented below. 
+... where '#my_container' is a jQuery selector specifying where the table should appear. See "Configuration Options" below for a list of available options.
 
 ### colModel
 The `colModel` option is an Array of objects that specifies the columns present in the table. Each object describes one column and should contain the following attributes:
@@ -36,10 +36,20 @@ The `colModel` option is an Array of objects that specifies the columns present 
     align:     'left'|'center'|'right'
 
 ### Query Parameters for External Data Sources
-....
+When loading rows from an external data source, Flexigrid will pass the following HTTP (GET / POST) parameters:
+
+    page:           (int)    Page number being requested
+    rp:             (int)    Number of rows requested (rows per page)
+    sortname:       (string) <name of column to sort the data by>
+    sortorder:      (string) 'asc'|'desc' (?)
+    query:          ??
+    qtype:          (string) 'name'     ??
+
  
 ### JSON Data Source Format
-Flexigrid expects a JSON data source to return a JSON object in a format like this:
+Flexigrid expects a JSON data source to return a JSON object in a format like below.
+
+Properties that should be present in the 'cell' objects depend on the colModel option passed in Flexigrid initialization (see above).
 
     {
         "page":    1,
@@ -83,6 +93,28 @@ Flexigrid expects a JSON data source to return a JSON object in a format like th
 
 ### XML Data Source Format
 ....
+
+    <rows>
+      <page>2</page>
+      <total>239</total>
+      <row id='AZ'>
+         <cell><![CDATA[AZ]]></cell>
+         <cell><![CDATA[Azerbaijan]]></cell>
+         <cell><![CDATA[Azerbaijan]]></cell>
+         <cell><![CDATA[AZE]]></cell>
+         <cell><![CDATA[31]]></cell>
+      </row>
+      <row id='BA'>
+        <cell><![CDATA[BA]]></cell>
+        <cell><![CDATA[Bosnia and Herzegovina]]></cell>
+        <cell><![CDATA[Bosnia and Herzegovina]]></cell>
+        <cell><![CDATA[BIH]]></cell>
+        <cell><![CDATA[70]]></cell>
+      </row>
+      ....
+    </rows>
+    
+
 
 # Configuration options
 ## Part 1
