@@ -166,7 +166,9 @@ These are the configuration options, their default values and descriptions as fo
 	    onSubmit:        false,                 // using a custom populate function
 ## Part 2
 Additional configuration options that flexigrid seems to understand
-            colModel:              {},
-            showTableToggleBtn:    ??
-            sortname:              ??
-            sortorder:             ??
+
+	    colModel:              {},
+	    showTableToggleBtn:    ??
+	    sortname:              ??
+	    sortorder:             ??
+
