@@ -21,6 +21,7 @@ To insert a Flexigrid table in the document, call
         dataType:  'json'|'xml',
         method:    'POST'|'GET',
         colModel:   [ {}, ... ],
+        searchitems: [ {}, ... ],
         ....
     });
 
@@ -35,6 +36,12 @@ The `colModel` option is an Array of objects that specifies the columns present 
     sortable:  false,
     align:     'left'|'center'|'right',
     hide:      false
+
+### searchitems
+The 'searchitems' option is an Array of objects that specifies the columns present in the Search menu.  The order of the elements of the searchitems array determines the order they appear in the Search dropdown menu.  Each object is a subset of what appears in 'colModel'.
+
+    display:   ...,
+    name:      ...
 
 ### Query Parameters for External Data Sources
 When loading rows from an external data source, Flexigrid will pass the following HTTP (GET / POST) parameters:
@@ -158,7 +165,7 @@ These are the configuration options, their default values and descriptions as fo
 	    preProcess:      false,
 	    addTitleToCell:  false,                 // add a title attr to cells with truncated contents
 	    dblClickResize:  false,                 // auto resize column by double clicking
-            singleSelect:    true,                  // false to multi-select of several rows by ctrl-click
+	    singleSelect:    true,                  // false to multi-select of several rows by ctrl-click
 	    onDragCol:       false,
 	    onToggleCol:     false,
 	    onChangeSort:    false,
@@ -178,4 +185,4 @@ sortname is the initial name of a column to sort by.  The Flexigrid will initial
 
 sortorder is the initial value to pass to sort order in the query parameters if using an external data source.
 
-Note: a server acting as an external data source can apply an expanded notion of what what sortname / sortorder actually means.  For example, suppose there are two columns First Name and Last Name.  If the user picked to sort by First Name, by clicking the column head for First Name, the server could interpret that to actually mean to sort by First Name + Last Name.  Or if the user clicked the Last Name column head as the sort order, the server could interpret that as sort by Last Name + First Name.  Some server implementations might construct a SQL query to a database and would use the 'sortname' and 'sortorder' together to construct an appropriate ORDER BY clause.
+Note: a server acting as an external data source can apply an expanded notion of what the sortname / sortorder actually means.  For example, suppose there are two columns First Name and Last Name.  If the user picked to sort by First Name, by clicking the column head for First Name, the server could interpret that to actually mean to sort by First Name + Last Name.  Or if the user clicked the Last Name column head as the sort order, the server could interpret that as sort by Last Name + First Name.  Some server implementations might construct a SQL query to a database and would use the 'sortname' and 'sortorder' together to construct an appropriate ORDER BY clause.
