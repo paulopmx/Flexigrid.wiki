@@ -158,6 +158,7 @@ These are the configuration options, their default values and descriptions as fo
 	    preProcess:      false,
 	    addTitleToCell:  false,                 // add a title attr to cells with truncated contents
 	    dblClickResize:  false,                 // auto resize column by double clicking
+            singleSelect:    true,                  // false to multi-select of several rows by ctrl-click
 	    onDragCol:       false,
 	    onToggleCol:     false,
 	    onChangeSort:    false,
