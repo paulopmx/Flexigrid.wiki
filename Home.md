@@ -21,7 +21,7 @@ To insert a Flexigrid table in the document, call
         dataType:  'json'|'xml',
         method:    'POST'|'GET',
         colModel:   [ {}, ... ],
-        searchitems: [ {}, ... ],
+        searchitems: [ {}, ... ],     // omit searchitems if you do not want the Flexigrid to have a search bar
         ....
     });
 
@@ -38,6 +38,8 @@ The `colModel` option is an Array of objects that specifies the columns present 
     hide:      false
 
 ### searchitems
+If you include `searchitems` in the Flexigrid configuration, then a Search bar will appear at the bottom of the Flexigrid, which the user can unfold and use.
+
 The `searchitems` option is an Array of objects that specifies the columns present in the Search menu.  The order of the elements of the `searchitems` array determines the order they appear in the Search dropdown menu.  Each object is a subset of the same information that appears in 'colModel'.
 
     display:   ...,          // the name that appears in the dropdown menu, probably should be the same as in colModel
@@ -45,6 +47,8 @@ The `searchitems` option is an Array of objects that specifies the columns prese
     isdefault: true          // only one column should have this set to true, other columns can omit it
 
 The `searchitems` element which has isdefault set to true will be the search item that is initially selected if you unfold the search bar at the bottom of the Flexigrid.
+
+If the user unfolds the search bar and does a search, the `name` of a `searchitems` object is what is passed to the server as `qtype`, and what the user types in to search for will be passed as the `query` parameter.
 
 ### Query Parameters for External Data Sources
 When loading rows from an external data source, Flexigrid will pass the following HTTP (GET / POST) parameters:
