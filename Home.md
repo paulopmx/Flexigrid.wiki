@@ -40,15 +40,17 @@ The `colModel` option is an Array of objects that specifies the columns present 
 ### searchitems
 If you include `searchitems` in the Flexigrid configuration, then a Search bar will appear at the bottom of the Flexigrid, which the user can unfold and use.
 
-The `searchitems` option is an Array of objects that specifies the columns present in the Search menu.  The order of the elements of the `searchitems` array determines the order they appear in the Search dropdown menu.  Each object is a subset of the same information that appears in 'colModel'.
+The `searchitems` option is an Array of objects that specifies the items present in the Search menu.  The order of the elements of the `searchitems` array determines the order they appear in the Search dropdown menu.
 
     display:   ...,          // the name that appears in the dropdown menu, probably should be the same as in colModel
     name:      ...,          // should exactly match some colModel name that this search item will search
     isdefault: true          // only one column should have this set to true, other columns can omit it
 
-The `searchitems` element which has isdefault set to true will be the search item that is initially selected if you unfold the search bar at the bottom of the Flexigrid.
+The `searchitems` element which has isdefault set to true will be the search item that is initially selected when you unfold the search bar at the bottom of the Flexigrid.
 
-If the user unfolds the search bar and does a search, the `name` of a `searchitems` object is what is passed to the server as `qtype`, and what the user types in to search for will be passed as the `query` parameter.
+Each object specifies a `display` which is a caption the user will see in a dropdown menu, if the user unfolds the Search bar.
+
+If the user does a search, the `name` of a `searchitems` object is what is passed to the server as `qtype`, and what the user types in to search for will be passed as the `query` parameter.
 
 ### Query Parameters for External Data Sources
 When loading rows from an external data source, Flexigrid will pass the following HTTP (GET / POST) parameters:
@@ -57,12 +59,12 @@ When loading rows from an external data source, Flexigrid will pass the followin
     rp:             (int)    Number of rows requested (rows per page)
     sortname:       (string) <name of column to sort the data by>
     sortorder:      (string) 'asc'|'desc' (?)
-    qtype:          (string) 'name'     the column name to search, if using search
-    query:          (string) 'smith'    the value to search for if using search
-
-The `qtype` and `query` only have meaning if the user has unfolded the search bar and entered a search value.
+    qtype:          (string) 'customerName'    the column name to search, if using search
+    query:          (string) 'smith'           the value to search for if using search
 
 Note: a server acting as an external data source can apply an expanded notion of what the `sortname` / `sortorder` pair actually means. For example, suppose there are two columns First Name and Last Name. If the user picked to sort by First Name, by clicking the column head for First Name, the server could interpret that to actually mean to sort by First Name + Last Name. Or if the user clicked the Last Name column head as the sort order, the server could interpret that as sort by Last Name + First Name. Some server implementations might construct a SQL query to a database and would use the `sortname` and `sortorder` together to construct an appropriate ORDER BY clause.
+
+The `qtype` and `query` only have a value if the user has unfolded the search bar and entered a search value.
 
 Note the interpretation of `qtype` / `query` is up to the server when using external data.  The server could apply an expanded notion of search.  For example, if there were a pair of columns Customer ID, Customer Name, then when the user searches either column, the server could return rows that match in EITHER column.  The server could interpret the the search to be case insensitive.  So if the user searched for "jones", the server could consider the following rows to be a match:  A row with User ID "MJones23", a row with User Name "Jane Smith-Jones".  The server could implement the search as a prefix search, or an infix search.  Eg, either querying UPPER(SUBSTR(colName,1,5))=="JONES", or querying colName LIKE "Jones".  Some server implementations might construct a SQL query to a database and would use the `qtype` and `query` together to construct an appropriate WHERE clause.
 
