@@ -170,6 +170,11 @@ Additional configuration options that flexigrid seems to understand
 
 	    colModel:              {},
 	    showTableToggleBtn:    ??
-	    sortname:              ??
-	    sortorder:             ??
+	    sortname:              (string) <initial name of column to sort the data by>
+	    sortorder:             (string) 'asc'|'desc' <initial sort order>
 
+sortname is the initial name of a column to sort by.  The Flexigrid will initially highlight this column as the sort order.  The name of this column will be passed in the query parameters if using an external data source (see above: Query Parameters for External Data Sources).  The server should return rows sorted by this column name.
+
+sortorder is the initial value to pass to sort order in the query parameters if using an external data source.
+
+Note: a server acting as an external data source can apply an expanded notion of what what sortname / sortorder actually means.  For example, suppose there are two columns First Name and Last Name.  If the user picked to sort by First Name, by clicking the column head for First Name, the server could interpret that to actually mean to sort by First Name + Last Name.  Or if the user clicked the Last Name column head as the sort order, the server could interpret that as sort by Last Name + First Name.  Some server implementations might construct a SQL query to a database and would use the 'sortname' and 'sortorder' together to construct an appropriate ORDER BY clause.
