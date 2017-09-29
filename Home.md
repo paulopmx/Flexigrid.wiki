@@ -37,7 +37,7 @@ The `colModel` option is an Array of objects that specifies the columns present 
     align:     'left'|'center'|'right',
     hide:      false      // true if you want this column initially hidden
 
-Omitting `hide` is the same as setting it to false.   You can offer quite a few less interesting columns in your flexigrid and but have them initially hidden.  The user can reveal those additional columns if they are interested.  For example, in a flexigrid of customers, you might not want to show the customer's telephone number.  But it would be there, initially hidden, so the user could still access it if necessary.
+Omitting `hide` is the same as setting it to false.   You can offer quite a few less interesting columns in your flexigrid and but have them initially hidden.  The user can reveal those additional columns if they are interested.  For example, in a flexigrid of customers, you might not want to show the customer's roommate's wife's father's telephone number.  But that column would be there, initially hidden, so the user could still access it if necessary.
 
 ### searchitems
 If you include `searchitems` in the Flexigrid configuration, then a Search bar will appear at the bottom of the Flexigrid, which the user can unfold and use.
