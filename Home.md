@@ -42,8 +42,8 @@ If you include `searchitems` in the Flexigrid configuration, then a Search bar w
 
 The `searchitems` option is an Array of objects that specifies the items present in the Search menu.  The order of the elements of the `searchitems` array determines the order they appear in the Search dropdown menu.
 
-    display:   ...,          // the name that appears in the dropdown menu, probably should be the same as in colModel
-    name:      ...,          // should exactly match some colModel name that this search item will search
+    display:   ...,          // the name that appears in the search dropdown menu for the user to pick from
+    name:      ...,          // passed to the server as qtype when the user actually does a search
     isdefault: true          // only one column should have this set to true, other columns can omit it
 
 The `searchitems` element which has isdefault set to true will be the search item that is initially selected when you unfold the search bar at the bottom of the Flexigrid.
@@ -51,6 +51,8 @@ The `searchitems` element which has isdefault set to true will be the search ite
 Each object specifies a `display` which is a caption the user will see in a dropdown menu, if the user unfolds the Search bar.
 
 If the user does a search, the `name` of a `searchitems` object is what is passed to the server as `qtype`, and what the user types in to search for will be passed as the `query` parameter.
+
+A simple way to fill out `searchitems` is to pass some of the same columns you used in `colModel`.  That way each item in the search menu means to search a column.  But how `qtype` and `query` are interpreted is up to the server.  See some examples below for `qtype` and `query`.
 
 ### Query Parameters for External Data Sources
 When loading rows from an external data source, Flexigrid will pass the following HTTP (GET / POST) parameters:
