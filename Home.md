@@ -191,7 +191,9 @@ Additional configuration options that flexigrid seems to understand
 	    sortname:              (string) <initial name of column to sort the data by>
 	    sortorder:             (string) 'asc'|'desc' <initial sort order>
 
-sortname is the initial name of a column to sort by.  The Flexigrid will initially highlight this column as the sort order.  The name of this column will be passed in the query parameters if using an external data source (see above: Query Parameters for External Data Sources).  The server should return rows sorted by this column name.
+`colModel` was explained above in Part 1.
 
-sortorder is the initial value to pass to sort order in the query parameters if using an external data source.
+`sortname` is the initial name of a column to sort by.  The Flexigrid will initially highlight this column as the sort order.  The name of this column will be passed in the query parameters if using an external data source (see above: Query Parameters for External Data Sources).  The server should return rows sorted by this column name.
+
+`sortorder` is the initial value to pass to sort order in the query parameters if using an external data source.
 
