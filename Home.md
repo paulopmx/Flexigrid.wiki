@@ -169,7 +169,7 @@ These are the configuration options, their default values and descriptions as fo
 Additional configuration options that flexigrid seems to understand
 
 	    colModel:              {},
-	    showTableToggleBtn:    ??
+	    showTableToggleBtn:    true|false: to show/hide a fold/unfold button in the upper-right corner
 	    sortname:              (string) <initial name of column to sort the data by>
 	    sortorder:             (string) 'asc'|'desc' <initial sort order>
 
