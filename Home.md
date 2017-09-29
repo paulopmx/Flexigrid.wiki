@@ -54,6 +54,8 @@ If the user does a search, the `name` of a `searchitems` object is what is passe
 
 A simple way to fill out `searchitems` is to pass some of the same columns you used in `colModel`.  That way each item in the search menu means to search a column.  But how `qtype` and `query` are interpreted is up to the server.  See some examples below for `qtype` and `query`.
 
+If you do offer `searchitems` to the user in your Flexigrid, there is no special requirement to offer every column from colModel.  Suppose your Flexigrid is a table of Customer Orders.  One of the columns may be the order total, summed from the total of order detail records.  Thus it may not be possible, or may not be simple to implement, or may not be desirable to offer a search on the order total column.
+
 ### Query Parameters for External Data Sources
 When loading rows from an external data source, Flexigrid will pass the following HTTP (GET / POST) parameters:
 
