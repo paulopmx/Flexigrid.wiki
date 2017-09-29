@@ -193,6 +193,8 @@ Additional configuration options that flexigrid seems to understand
 
 `colModel` was explained above in Part 1.
 
+`showTableToggleBtn` should be true to show a fold/unfold button in the upper-right corner of the Flexigrid.  If you don't want this control to appear, then set `showTableToggleBtn` as false.
+
 `sortname` is the initial name of a column to sort by.  The Flexigrid will initially highlight this column as the sort order.  The name of this column will be passed in the query parameters if using an external data source (see above: Query Parameters for External Data Sources).  The server should return rows sorted by this column name.
 
 `sortorder` is the initial value to pass to sort order in the query parameters if using an external data source.
