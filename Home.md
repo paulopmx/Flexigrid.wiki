@@ -38,10 +38,13 @@ The `colModel` option is an Array of objects that specifies the columns present 
     hide:      false
 
 ### searchitems
-The 'searchitems' option is an Array of objects that specifies the columns present in the Search menu.  The order of the elements of the searchitems array determines the order they appear in the Search dropdown menu.  Each object is a subset of what appears in 'colModel'.
+The `searchitems` option is an Array of objects that specifies the columns present in the Search menu.  The order of the elements of the `searchitems` array determines the order they appear in the Search dropdown menu.  Each object is a subset of the same information that appears in 'colModel'.
 
-    display:   ...,
-    name:      ...
+    display:   ...,          // the name that appears in the dropdown menu, probably should be the same as in colModel
+    name:      ...,          // should exactly match some colModel name that this search item will search
+    isdefault: true          // only one column should have this set to true, other columns can omit it
+
+The `searchitems` element which has isdefault set to true will be the search item that is initially selected if you unfold the search bar at the bottom of the Flexigrid.
 
 ### Query Parameters for External Data Sources
 When loading rows from an external data source, Flexigrid will pass the following HTTP (GET / POST) parameters:
@@ -50,9 +53,10 @@ When loading rows from an external data source, Flexigrid will pass the followin
     rp:             (int)    Number of rows requested (rows per page)
     sortname:       (string) <name of column to sort the data by>
     sortorder:      (string) 'asc'|'desc' (?)
-    query:          ??
-    qtype:          (string) 'name'     ??
+    qtype:          (string) 'name'     the column name to search, if using search
+    query:          (string) 'smith'    the value to search for if using search
 
+Note the interpretation of `qtype` / `query` is up to the server when using external data.  The server could apply an expanded notion of search.  For example, if there were a pair of columns Customer ID, Customer Name, then when the user searches either column, the server could return rows that both columns.  The server could interpret the the search to be case insensitive.  So if the user searched for "jones", the server could consider the following rows to be a match:  A row with User ID "MJones23", a row with User Name "Jane Smith-Jones".  The server could implement the search as a prefix search, or an infix search.  Eg, either querying upper(substr(colName,1,5))=="JONES", or querying colName LIKE "Jones".
  
 ### JSON Data Source Format
 Flexigrid expects a JSON data source to return a JSON object in a format like below.
