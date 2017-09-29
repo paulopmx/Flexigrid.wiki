@@ -46,7 +46,7 @@ The `searchitems` option is an Array of objects that specifies the items present
     name:      ...,          // passed to the server as qtype when the user actually does a search
     isdefault: true          // only one column should have this set to true, other columns can omit it
 
-The `searchitems` element which has isdefault set to true will be the search item that is initially selected when you unfold the search bar at the bottom of the Flexigrid.
+The `searchitems` element which has `isdefault` set to true will be the search item that is initially selected when you unfold the search bar at the bottom of the Flexigrid.
 
 Each object specifies a `display` which is a caption the user will see in a dropdown menu, if the user unfolds the Search bar.
 
