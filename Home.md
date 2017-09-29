@@ -56,8 +56,14 @@ When loading rows from an external data source, Flexigrid will pass the followin
     qtype:          (string) 'name'     the column name to search, if using search
     query:          (string) 'smith'    the value to search for if using search
 
+The `qtype` and `query` only have meaning if the user has unfolded the search bar and entered a search value.
+
+Note: a server acting as an external data source can apply an expanded notion of what the sortname / sortorder actually means. For example, suppose there are two columns First Name and Last Name. If the user picked to sort by First Name, by clicking the column head for First Name, the server could interpret that to actually mean to sort by First Name + Last Name. Or if the user clicked the Last Name column head as the sort order, the server could interpret that as sort by Last Name + First Name. Some server implementations might construct a SQL query to a database and would use the 'sortname' and 'sortorder' together to construct an appropriate ORDER BY clause.
+
 Note the interpretation of `qtype` / `query` is up to the server when using external data.  The server could apply an expanded notion of search.  For example, if there were a pair of columns Customer ID, Customer Name, then when the user searches either column, the server could return rows that match in EITHER column.  The server could interpret the the search to be case insensitive.  So if the user searched for "jones", the server could consider the following rows to be a match:  A row with User ID "MJones23", a row with User Name "Jane Smith-Jones".  The server could implement the search as a prefix search, or an infix search.  Eg, either querying upper(substr(colName,1,5))=="JONES", or querying colName LIKE "Jones".
- 
+
+Suppose `qtype` were a date column.  The server could then parse the `query` value in a variety of different ways to determine what date to match to.  A date (or any other value) might not even have to match a single column.  Suppose one of your `searchitems` was titled "Date within Period" (as it's `display` value), and also had a novel `name` value like dateWithinPeriod.  This would appear in the dropdown list of search items.  When the server receives a `qtype` of dateWithinPeriod, it could parse the `query` value string to be a date, and then do a query WHERE periodBegin <= queryDate AND periodEnd >= queryDate.
+
 ### JSON Data Source Format
 Flexigrid expects a JSON data source to return a JSON object in a format like below.
 
