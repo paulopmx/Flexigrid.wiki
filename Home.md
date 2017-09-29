@@ -33,7 +33,8 @@ The `colModel` option is an Array of objects that specifies the columns present 
     name:      ...,
     width:     ...,
     sortable:  false,
-    align:     'left'|'center'|'right'
+    align:     'left'|'center'|'right',
+    hide:      false
 
 ### Query Parameters for External Data Sources
 When loading rows from an external data source, Flexigrid will pass the following HTTP (GET / POST) parameters:
